@@ -1,5 +1,0 @@
-gauss = 50*101
-result = 101
-for i in range(50):
-    result += 101
-print('gauss ->', gauss, 'resultado ->', result)

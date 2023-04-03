@@ -1,0 +1,13 @@
+import math
+
+def main():
+    pi = math.pi
+
+    print(pi)
+
+def fatorial(n):
+    if(n<=1):
+        return 1
+    else:
+        vfat = n * fatorial(n-1)
+        return(vfat)

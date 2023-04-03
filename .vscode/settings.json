@@ -1,4 +1,6 @@
 {
     "python.analysis.typeCheckingMode": "basic",
-    "C_Cpp.default.configurationProvider": "BartmanAbyss.amiga-debug"
+    "C_Cpp.default.configurationProvider": "BartmanAbyss.amiga-debug",
+    "files.autoSave": "afterDelay",
+    "C_Cpp.errorSquiggles": "disabled"
 }
