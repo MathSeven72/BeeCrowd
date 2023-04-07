@@ -18,3 +18,33 @@ elif x == 'invertebrado' and y == 'anelideo' and z == 'hematofago':
     print('sanguessuga')
 elif x == 'invertebrado' and y == 'anelideo' and z == 'onivoro':
     print('minhoca')
+
+
+def animal():
+
+    a = input()
+    b = input()
+    c = input()
+
+    if a == 'vertebrado':
+        if b == 'ave':
+            if c == 'carnivoro':
+                print('aguia')
+            elif c == 'onivoro':
+                print('pombo')
+        elif b == 'mamifero':
+            if c == 'onivoro':
+                print('homem')
+            elif c == 'herbivoro':
+                print('vaca')
+    elif a == 'invertebrado':
+        if b == 'inseto':
+            if c == 'hematofago':
+                print('pulga')
+            elif c == 'herbivoro':
+                print('lagarta')
+        elif b == 'analideo':
+            if c == 'hematofago':
+                print('sanguessuga')
+            elif c == 'onivoro':
+                print('minhoca')
