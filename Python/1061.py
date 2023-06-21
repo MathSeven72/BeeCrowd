@@ -2,36 +2,48 @@ def segundos():
     # trabalhar sobre os segundos
     i =  input()
 
+
 def minutos():
     # trabalhar sobre os minutos
     i = input()
+
 
 def horas():
     # trabalhar sobre as horas
     i = input()
 
+
 def dias():
     # trabalhar sobre os dias
     i = input()
 
+
 def main():
-    dia1 = (input().split())
-    diaI = int(dia1[1])
+    dia_inicio = int(input("Dia "))
 
-    hI = (input().split())
 
-    hI.remove(':')
-    hI.remove(':')
+    hora_inicio = (input().split())
+    hora_do_inicio = int(hora_inicio[0])
+    minuto_do_inicio = int(hora_inicio[2])
+    segundo_do_inicio = int(hora_inicio[4])
 
-    dia2 = (input().split())
-    diaF = int(dia2[1])
 
-    hF = (input().split())
 
-    hF.remove(':')
-    hF.remove(':')
+    dia_fim = int(input("Dia "))
 
-    print(diaI,'\n',diaF,'\n',hI,'\n',hF)
+
+    hora_fim = (input().split())
+    hora_do_fim = int(hora_fim[0])
+    minuto_do_fim = int(hora_fim[2])
+    segundo_do_fim = int(hora_fim[4])
+
+
+
+    print("{}:{}:{}, Dia {}".format(hora_do_inicio, minuto_do_inicio,
+                                    segundo_do_inicio, dia_inicio))
+    print("{}:{}:{}, Dia {}".format(hora_do_fim, minuto_do_fim,
+                                    segundo_do_fim, dia_fim))
+
 
 
 main()
