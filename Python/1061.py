@@ -39,11 +39,12 @@ def main():
 
 
 
-    print("{}:{}:{}, Dia {}".format(hora_do_inicio, minuto_do_inicio,
-                                    segundo_do_inicio, dia_inicio))
-    print("{}:{}:{}, Dia {}".format(hora_do_fim, minuto_do_fim,
-                                    segundo_do_fim, dia_fim))
-
+    print("{}:{}:{}, Dia {}"
+          .format(hora_do_inicio, minuto_do_inicio,
+                  segundo_do_inicio, dia_inicio))
+    print("{}:{}:{}, Dia {}"
+          .format(hora_do_fim, minuto_do_fim,
+                  segundo_do_fim, dia_fim))
 
 
 main()
