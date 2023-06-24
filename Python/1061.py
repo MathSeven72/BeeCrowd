@@ -55,20 +55,29 @@ def Horas_decorridas(H_inicio, H_fim, min_inicio, min_fim,
                      seg_inicio, seg_fim, dias, horas, minutos, segundos):
     if H_inicio < H_fim:
         horas = abs(H_inicio - H_fim)
-        dias, horas, minutos, segundos = Minutos_decorridos(min_inicio, min_fim,
-                                                      seg_inicio, seg_fim,
-                                                      dias, horas, minutos, segundos)
+        dias, horas, minutos, segundos = Minutos_decorridos(min_inicio,
+                                                            min_fim,
+                                                            seg_inicio,
+                                                            seg_fim,
+                                                            dias, horas,
+                                                            minutos, segundos)
     elif H_inicio > H_fim:
         horas = (24 + H_fim) - H_inicio
         dias -= 1
-        dias, horas, minutos, segundos = Minutos_decorridos(min_inicio, min_fim,
-                                                      seg_inicio, seg_fim,
-                                                      dias, horas, minutos, segundos)
+        dias, horas, minutos, segundos = Minutos_decorridos(min_inicio,
+                                                            min_fim,
+                                                            seg_inicio,
+                                                            seg_fim,
+                                                            dias, horas,
+                                                            minutos, segundos)
     elif H_inicio == H_fim:
         horas = 0
-        dias, horas, minutos, segundos = Minutos_decorridos(min_inicio, min_fim,
-                                                      seg_inicio, seg_fim,
-                                                      dias, horas, minutos, segundos)
+        dias, horas, minutos, segundos = Minutos_decorridos(min_inicio,
+                                                            min_fim,
+                                                            seg_inicio,
+                                                            seg_fim,
+                                                            dias, horas,
+                                                            minutos, segundos)
     return dias, horas, minutos, segundos
 
 
@@ -119,7 +128,6 @@ def main():
 
     hora_do_fim, minuto_do_fim, segundo_do_fim = map(
         int, input().split(":"))
-
 
     Dias_decorridos(hora_do_inicio, minuto_do_inicio, segundo_do_inicio,
                     hora_do_fim, minuto_do_fim, segundo_do_fim,
