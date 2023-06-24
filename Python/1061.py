@@ -1,34 +1,64 @@
-def segundos_decorridos(seg_inicio, seg_fim, segundos, minutos):
+def Segundos_decorridos(seg_inicio, seg_fim, segundos, minutos):
     # trabalhar sobre os segundos
     if seg_inicio < seg_fim:
         segundos = abs(seg_inicio - seg_fim)
-    if seg_inicio > seg_fim:
-        minutos -= 1
+    elif seg_inicio > seg_fim:
         segundos = (60 - seg_inicio) + seg_inicio
-    if seg_inicio == seg_fim:
-        minutos = 0
+        if minutos == 0:
+            minutos = 59
+        else:
+            minutos -= 1
+    elif seg_inicio == seg_fim:
+        segundos = 0
     return minutos, segundos
 
 
-def minutos_decorridos(min_inicio, min_fim, horas, minutos):
+def Minutos_decorridos(min_inicio, min_fim, seg_inicio, seg_fim,
+                       horas, minutos, segundos):
+
     if min_inicio < min_fim:
         minutos = abs(min_inicio - min_fim)
-    if min_inicio > min_fim:
-        horas -= 1
-        minutos = (60-min_inicio)+min_fim
-    return horas, minutos
+        minutos, segundos = Segundos_decorridos(seg_inicio, seg_fim,
+                                                segundos, minutos)
+    elif min_inicio > min_fim:
+        minutos = (60 - min_inicio) + min_fim
+        if horas == 0:
+            horas = 23
+            minutos, segundos = Segundos_decorridos(seg_inicio, seg_fim,
+                                                    segundos, minutos)
+        else:
+            horas -= 1
+            minutos, segundos = Segundos_decorridos(seg_inicio, seg_fim,
+                                                    segundos, minutos)
+    elif min_inicio == min_fim:
+        minutos = 0
+        minutos, segundos = Segundos_decorridos(seg_inicio, seg_fim,
+                                                segundos, minutos)
+    return horas, minutos, segundos
 
 
-def horas_decorridas(H_inicio, H_fim, min_inicio, min_fim, minutos, horas):
+def Horas_decorridas(H_inicio, H_fim, min_inicio, min_fim,
+                     seg_inicio, seg_fim, dias, horas, minutos, segundos):
     if H_inicio < H_fim:
         horas = abs(H_inicio - H_fim)
-    if min_inicio > min_fim:
-        horas -= 1
-        minutos = (60-min_inicio)+min_fim
-    return
+        horas, minutos, segundos = Minutos_decorridos(min_inicio, min_fim,
+                                                      seg_inicio, seg_fim,
+                                                      horas, minutos, segundos)
+    elif H_inicio > H_fim:
+        horas = (H_inicio - 24) + H_fim
+        dias -= 1
+        horas, minutos, segundos = Minutos_decorridos(min_inicio, min_fim,
+                                                      seg_inicio, seg_fim,
+                                                      horas, minutos, segundos)
+    elif H_inicio == H_fim:
+        horas = 0
+        horas, minutos, segundos = Minutos_decorridos(min_inicio, min_fim,
+                                                      seg_inicio, seg_fim,
+                                                      horas, minutos, segundos)
+    return dias, horas, minutos, segundos
 
 
-def Tempo_decorrido(H_inicio, min_inicio, seg_inicio,
+def Dias_decorridos(H_inicio, min_inicio, seg_inicio,
                     H_fim, min_fim, seg_fim,
                     D_inicio, D_fim):
     # trabalhar sobre o tempo decorrido
@@ -39,85 +69,28 @@ def Tempo_decorrido(H_inicio, min_inicio, seg_inicio,
 
     if D_inicio < D_fim:
         dias = abs(D_inicio - D_fim)
-
-        if H_inicio < H_fim:
-            horas = abs(H_inicio - H_fim)
-
-            if min_inicio < min_fim:
-                minutos = abs(min_inicio - min_fim)
-                if seg_inicio < seg_fim:
-                    segundos = abs(seg_inicio - seg_fim)
-                if seg_inicio > seg_fim:
-                    minutos -= 1
-                    segundos = (60 - seg_inicio) + seg_inicio
-                if seg_inicio == seg_fim:
-                    minutos = 0
-
-            if min_inicio > min_fim:
-                horas -= 1
-                minutos = (60-min_inicio)+min_fim
-                if seg_inicio < seg_fim:
-                    segundos = abs(seg_inicio - seg_fim)
-                if seg_inicio > seg_fim:
-                    minutos -= 1
-                    segundos = (60 - seg_inicio) + seg_inicio
-                if seg_inicio == seg_fim:
-                    minutos = 0
-
-            if min_fim == min_inicio:
-                if seg_inicio < seg_fim:
-                    segundos = abs(seg_inicio - seg_fim)
-                if seg_inicio > seg_fim:
-                    minutos -= 1
-                    segundos = (60 - seg_inicio) + seg_inicio
-                if seg_inicio == seg_fim:
-                    minutos = 0
-
-        if H_inicio > H_fim:
-            horas = (H_fim+24)-H_inicio
-            if min_inicio < min_fim:
-                minutos = abs(min_inicio-min_fim)
-                if seg_inicio < seg_fim:
-                    segundos = abs(seg_inicio - seg_fim)
-                if seg_inicio > seg_fim:
-                    minutos -= 1
-                    segundos = (60 - seg_inicio) + seg_inicio
-                if seg_inicio == seg_fim:
-                    minutos = 0
-            if min_inicio > min_fim:
-                horas -= 1
-                minutos = (60-min_inicio)+min_fim
-                if seg_inicio < seg_fim:
-                    segundos = abs(seg_inicio - seg_fim)
-                if seg_inicio > seg_fim:
-                    minutos -= 1
-                    segundos = (60 - seg_inicio) + seg_inicio
-                if seg_inicio == seg_fim:
-                    minutos = 0
-            if min_inicio == min_fim:
-                minutos = 0
-                if seg_inicio < seg_fim:
-                    segundos = abs(seg_inicio - seg_fim)
-                if seg_inicio > seg_fim:
-                    minutos -= 1
-                    segundos = (60 - seg_inicio) + seg_inicio
-                if seg_inicio == seg_fim:
-                    minutos = 0
-
-        if H_inicio == H_fim:
-            if min_inicio < min_fim:
-                minutos = abs(min_inicio - min_fim)
-                horas = 0
-            if min_inicio > min_fim:
-                horas = 23
-                minutos = (60-min_inicio)+min_fim
-            if min_inicio == min_fim:
-                horas = 24
-                minutos = 0
+        dias, horas, minutos, segundos = Horas_decorridas(H_inicio, H_fim,
+                                                          min_inicio, min_fim,
+                                                          seg_inicio, seg_fim,
+                                                          dias, horas, minutos,
+                                                          segundos)
+    elif D_inicio > D_fim:
+        dias = abs(D_inicio - D_fim)
+        dias, horas, minutos, segundos = Horas_decorridas(H_inicio, H_fim,
+                                                          min_inicio, min_fim,
+                                                          seg_inicio, seg_fim,
+                                                          dias, horas, minutos,
+                                                          segundos)
+    elif D_inicio == D_fim:
+        dias = 0
+        dias, horas, minutos, segundos = Horas_decorridas(H_inicio, H_fim,
+                                                          min_inicio, min_fim,
+                                                          seg_inicio, seg_fim,
+                                                          dias, horas, minutos,
+                                                          segundos)
 
     print("""{} dia(s)\n
              {} hora(s)\n
-    
              {} minuto(s)\n
              {} segundo(s)"""
           .format(dias, horas, minutos, segundos))
@@ -134,7 +107,7 @@ def main():
     hora_do_fim, minuto_do_fim, segundo_do_fim = map(
         int, input().split(":"))
 
-    Tempo_decorrido(hora_do_inicio, minuto_do_inicio, segundo_do_inicio,
+    Dias_decorridos(hora_do_inicio, minuto_do_inicio, segundo_do_inicio,
                     hora_do_fim, minuto_do_fim, segundo_do_fim,
                     dia_inicio, dia_fim)
 
