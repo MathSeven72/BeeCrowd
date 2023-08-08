@@ -1,14 +1,13 @@
-import sys
+def divisao_longa(A, B):
+    resto = 0
+    for i in range(len(A)):
+        resto = (resto * 10 + int(A[i])) % B
+    return resto
 
-sys.set_int_max_str_digits(0)
 
-a = int(input())
-b = int(input())
-if a % 2 != 0:
-    a = a / 3
-    b = b / 3
-elif a % 2 == 0:
-    a = a / 2
-    b = b / 2
-resto = a % b
+A = input()
+B = int(input())
+
+resto = divisao_longa(A, B)
+
 print(resto)
